@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Tajawal", ui-sans-serif, system-ui, sans-serif;
+  --color-moe-blue: #004a99; /* More authoritative MOE blue */
+  --color-moe-light-blue: #0066cc;
+  --color-moe-accent: #00a3e0;
+  --color-moe-dark: #002b5c; /* Very dark blue for text */
+  --color-moe-bg: #f0f4f8;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-moe-bg);
+  color: var(--color-moe-dark);
+}
+
+.moe-gradient {
+  background: linear-gradient(135deg, #004a99 0%, #0066cc 100%);
+}
+
+.moe-card {
+  @apply bg-white rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 overflow-hidden transition-all duration-500 hover:shadow-[0_20px_50px_rgba(0,74,153,0.08)] hover:border-moe-blue/20;
+}
+
+.moe-button-primary {
+  @apply bg-moe-blue hover:bg-moe-light-blue text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 shadow-[0_10px_20px_rgba(0,74,153,0.2)] hover:shadow-[0_15px_30px_rgba(0,74,153,0.3)] active:scale-95 flex items-center justify-center gap-2 border-b-4 border-black/10;
+}
+
+.moe-button-secondary {
+  @apply bg-white border-2 border-moe-blue/20 text-moe-blue hover:border-moe-blue hover:bg-moe-blue/5 font-bold py-4 px-8 rounded-2xl transition-all duration-300 flex items-center justify-center gap-2 shadow-sm;
+}
+
+.moe-input {
+  @apply bg-slate-50 border-2 border-slate-100 rounded-2xl px-5 py-4 focus:bg-white focus:border-moe-blue focus:ring-4 focus:ring-moe-blue/5 outline-none transition-all text-moe-dark font-medium placeholder-slate-400;
+}
+
+.moe-badge {
+  @apply px-3 py-1 rounded-lg text-xs font-black border;
+}
+
+.phrase-tag {
+  @apply px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-medium text-slate-600 hover:border-moe-blue hover:text-moe-blue hover:bg-moe-blue/5 transition-all cursor-pointer shadow-sm;
+}
+
+.phrase-tag.active {
+  @apply bg-moe-blue text-white border-moe-blue shadow-md;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-shake {
+  animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
